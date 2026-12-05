@@ -1,26 +1,3 @@
-/* =====================================================================
-   OLIST E-COMMERCE ANALYTICS - FULL CORRECTED SCRIPT (PostgreSQL)
-
-   HOW TO RUN
-   - Sections 1, 2, 4, 5, 6, 7: run in pgAdmin / DBeaver / psql.
-   - Section 3 (\copy) works ONLY in psql. Easiest: save this file and run
-        psql -U postgres -d your_db -f olist_ecommerce_full_corrected.sql
-     (change the file paths in Section 3 first).
-
-   WHAT WAS FIXED vs YOUR ORIGINAL
-   1. Added the missing customers \copy and fixed load ORDER (FK safety).
-   2. bi_fact_sales no longer joins the raw payments table (that caused
-      row fan-out and overstated revenue). It uses bi_payments_order.
-   3. Order-level values (payment_value, payment_installments) are shown
-      only on the first item row of each order, so SUM/AVERAGE in DAX
-      do not double count. Column names are unchanged so Power BI keeps working.
-   4. Review tie-break added to bi_fact_review_latest (deterministic).
-   5. Review score moved into bi_fact_order (one row per order).
-   6. New stage columns: seller_processing_days, carrier_transit_days,
-      days_vs_estimate (for warehouse-vs-courier style analysis).
-   7. Removed redundant indexes (primary keys already index those columns).
-   ===================================================================== */
-
 
 /* =====================================================================
    1. TABLES
